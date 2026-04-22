@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Diabeetus Archives — A Tribute to Wilford Brimley</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mustache-brown: #5C3A21;
+            --brimley-blue: #1B3A5C;
+            --cream: #FDF6E3;
+            --gold: #C9A84C;
+            --deep-red: #8B1E1E;
+            --warm-gray: #6B5B4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--mustache-brown);
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--brimley-blue) 0%, #0d1f33 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="80" opacity="0.03" fill="white">DIABEETUS</text></svg>');
+            background-size: 300px;
+            animation: float-bg 20s linear infinite;
+        }
+
+        @keyframes float-bg {
+            0% { background-position: 0 0; }
+            100% { background-position: 300px 300px; }
+        }
+
+        .mustache-divider {
+            width: 200px;
+            height: 60px;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mustache-divider svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            color: var(--cream);
+            text-align: center;
+            line-height: 1;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .diabeetus {
+            display: block;
+            font-size: 1.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-top: 0.2em;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold); }
+            to { text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold), 0 0 60px var(--deep-red); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: rgba(253,246,227,0.8);
+            margin-top: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--cream);
+            font-size: 0.9rem;
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(27, 58, 92, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            border-bottom: 2px solid var(--gold);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--brimley-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--warm-gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== THE ORIGIN STORY ===== */
+        .origin-section {
+            background: linear-gradient(to bottom, var(--cream), #f5e6c8);
+        }
+
+        .origin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .origin-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--warm-gray);
+        }
+
+        .origin-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .origin-text .highlight {
+            color: var(--deep-red);
+            font-weight: 700;
+            font-size: 1.3em;
+        }
+
+        .origin-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: rotate(2deg);
+            transition: transform 0.3s;
+        }
+
+        .origin-image:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .origin-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+        }
+
+        /* ===== VIDEO GALLERY ===== */
+        .video-section {
+            background: var(--brimley-blue);
+            color: var(--cream);
+            padding: 6rem 2rem;
+        }
+
+        .video-section .section-title {
+            color: var(--cream);
+        }
+
+        .video-section .section-subtitle {
+            color: rgba(253,246,227,0.7);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .video-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* ===== MEME GALLERY ===== */
+        .meme-section {
+            background: linear-gradient(to bottom, #f5e6c8, var(--cream));
+        }
+
+        .meme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .meme-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .meme-card:hover {
+            transform: translateY(-8px) rotate(-1deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .meme-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .meme-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 40%, rgba(139, 30, 30, 0.9));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .meme-card:hover .meme-overlay {
+            opacity: 1;
+        }
+
+        .meme-overlay p {
+            color: white;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+        }
+
+        /* ===== QUOTE SECTION ===== */
+        .quote-section {
+            background: var(--deep-red);
+            color: var(--cream);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 20rem;
+            position: absolute;
+            top: -5rem;
+            left: 2rem;
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.4;
+        }
+
+        .quote-author {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section {
+            background: var(--cream);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--gold), var(--deep-red));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 350px;
+            position: relative;
+            margin: 0 2rem;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--cream);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -42px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -42px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-red);
+            font-weight: 700;
+        }
+
+        .timeline-text {
+            margin-top: 0.5rem;
+            color: var(--warm-gray);
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--mustache-brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        footer .mustache-icon {
+            width: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        footer .disclaimer {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            opacity: 0.5;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .origin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-content::after,
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -42px;
+                right: auto;
+            }
+
+            nav {
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#origin">The Origin</a>
+        <a href="#videos">Classic Clips</a>
+        <a href="#memes">Meme Gallery</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#legacy">Legacy</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="mustache-divider">
+            <svg viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 30C100 30 80 10 60 15C40 20 30 35 20 30C10 25 5 15 0 20C5 30 15 45 30 50C45 55 70 45 100 30Z" fill="#C9A84C"/>
+                <path d="M100 30C100 30 120 10 140 15C160 20 170 35 180 30C190 25 195 15 200 20C195 30 185 45 170 50C155 55 130 45 100 30Z" fill="#C9A84C"/>
+            </svg>
+        </div>
+        <h1>
+            The Man.<br>
+            The Mustache.<br>
+            <span class="diabeetus">The Diabeetus.</span>
+        </h1>
+        <p class="hero-subtitle">A solemn tribute to Wilford Brimley's legendary pronunciation</p>
+        <div class="scroll-indicator">▼ Scroll to explore ▼</div>
+    </header>
+
+    <!-- Origin Story -->
+    <section class="origin-section" id="origin">
+        <h2 class="section-title fade-in">The Origin of a Legend</h2>
+        <p class="section-subtitle fade-in">How one man's earnest concern for public health became the internet's most beloved meme</p>
+
+        <div class="origin-grid">
+            <div class="origin-text fade-in">
+                <p>In the late 1990s and early 2000s, actor Wilford Brimley became the face of Liberty Medical, a company specializing in diabetes supplies. With his signature walrus mustache, gruff demeanor, and genuine concern, Brimley delivered what would become one of the most iconic mispronunciations in internet history.</p>
+
+                <p>Instead of "diabetes," Brimley pronounced it <span class="highlight">"diabeetus"</span> — a pronunciation so earnest, so committed, so utterly Brimley that it transcended the commercial and entered the cultural lexicon.</p>
+
+                <p>What made it special wasn't just the pronunciation. It was the complete package: the serious delivery, the grandfatherly concern, the mustache that seemed to have its own gravitational pull. Brimley wasn't trying to be funny — he was trying to save lives. And in doing so, he accidentally created a masterpiece of internet comedy.</p>
+
+                <p>Diagnosed with diabetes himself in 1979, Brimley was a genuine advocate for diabetes awareness. His commercials weren't just ads — they were public service announcements delivered by a man who looked like he could wrestle a bear and then offer you a warm glass of milk.</p>
+            </div>
+            <div class="origin-image fade-in">
+                <img src="https://i.ebayimg.com/images/g/o2YAAOSwGBBlCPfr/s-l1200.jpg" alt="Wilford Brimley Diabeetus Meme">
+                <div class="image-caption">"I know what you're getting this year..."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section class="video-section" id="videos">
+        <h2 class="section-title fade-in">The Commercials That Started It All</h2>
+        <p class="section-subtitle fade-in">Witness the original broadcasts that launched a thousand memes</p>
+
+        <div class="video-grid">
+            <div class="video-card fade-in">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/Lg6tWLPl5Z0" title="Original Liberty Medical Commercial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>The Original Classic</h3>
+                    <p>The 1990s Liberty Medical commercial that started it all. Watch as Brimley delivers the word "diabetes" with a pronunciation that would echo through the halls of internet history.</p>
+                </div>
+            </div>
+
+            <div class="video-card fade-in">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/BME0639IP5g" title="Diabetes v. Diabetuhs" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3>Diabetes v. Diabetuhs</h3>
+                    <p>Wilford Brimley goes head-to-head with an actual endocrinologist to determine the proper pronunciation. Over 2.3 million view
